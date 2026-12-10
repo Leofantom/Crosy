@@ -1,3 +1,5 @@
+> **Crosy** is a fork of [UniClipboard](https://github.com/uniclipboard/uniclipboard) (AGPL-3.0). See [CROSY.md](CROSY.md) for what differs in this fork. The text below is the upstream README.
+
 <div align="center">
 
 <img src="app/desktop/internal/appicons/unic-logo.svg" alt="Unic" width="112" height="112" />

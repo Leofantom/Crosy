@@ -1,0 +1,44 @@
+name: Crosy CI
+
+# Lightweight CI for the Crosy fork. The upstream UniClipboard workflows are
+# parked in .github/upstream-disabled/ because they rely on upstream secrets,
+# release infrastructure and bots. Move one back into .github/workflows/ to
+# re-enable it.
+
+on:
+  push:
+    branches: [main, 'claude/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  headless:
+    name: Build & test core (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Build unic and unicd
+        run: go build -o dist/ ./app/service/cmd/unic ./app/service/cmd/unicd
+      - name: Test sync core
+        run: go test ./engine/... ./internal/landirect/... ./internal/wire/...
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crosy-headless-${{ matrix.os }}
+          path: dist/
+          retention-days: 7
