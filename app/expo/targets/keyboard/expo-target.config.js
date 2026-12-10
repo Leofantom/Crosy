@@ -1,7 +1,7 @@
 module.exports = (config) => ({
   type: "keyboard",
   name: "UniClipboardKeyboard",
-  displayName: "Unic",
+  displayName: "Crosy",
   bundleIdentifier: ".Keyboard",
   deploymentTarget: "17.0",
   exportJs: false,

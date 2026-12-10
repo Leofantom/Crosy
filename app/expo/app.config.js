@@ -31,7 +31,7 @@ module.exports = ({ config }) => {
   return {
     ...config,
     name: "UniClipboard",
-    scheme: "uniclipboard",
+    scheme: "crosy",
     version: platform === "ios" ? ios.version : android.version,
     ios: {
       ...config.ios,
@@ -47,7 +47,7 @@ module.exports = ({ config }) => {
       },
       infoPlist: {
         ...config.ios.infoPlist,
-        NSLocalNetworkUsageDescription: "Discover your devices and sync clipboard content over your local network.",
+        NSLocalNetworkUsageDescription: "Crosy discovers your devices and syncs clipboard content over your local network.",
         NSPhotoLibraryUsageDescription: "Choose an image to add to clipboard history.",
         NSFaceIDUsageDescription: "Unlock an existing backup when a compatible credential is available.",
       },
